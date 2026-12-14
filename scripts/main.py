@@ -1,4 +1,5 @@
 from classes import Clima_Cidades
+from datetime import datetime
 
 #Declara as cidades em lista
 
@@ -23,5 +24,5 @@ print(dados_cidades)
 
 #Extraio o Data Frame para um arquivo csv direto na pasta de arquivos do projeto, index para não termos identação de coluna
 
-dados_cidades.to_csv('arquivos/clima_cidades.csv', index=False)
-
+nome_arquivo = datetime.now().strftime('clima_cidades_%Y%m%d_%H%M%S.csv')
+dados_cidades.to_csv(f'arquivos/{nome_arquivo}', index=False)
